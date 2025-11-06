@@ -1,0 +1,160 @@
+{% extends "admin/base_site.html" %}
+{% load humanize core_extras %}
+
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <h1 class="display-6 mb-4">{{ site_header }} Analytics</h1>
+
+    <!-- KPI CARDS -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <h6 class="text-muted mb-2">Total Units</h6>
+                    <h2 class="fw-bold text-primary">{{ total_units|intcomma }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <h6 class="text-muted mb-2">Units Sold</h6>
+                    <h2 class="fw-bold text-success">{{ total_sold|intcomma }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <h6 class="text-muted mb-2">Total Revenue</h6>
+                    <h2 class="fw-bold text-info">${{ total_revenue|intcomma }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHARTS SECTION -->
+    <div class="row mb-5">
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-light fw-semibold">Units: Sold vs Available</div>
+                <div class="card-body">
+                    <canvas id="unitsChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-light fw-semibold">Revenue by Project</div>
+                <div class="card-body">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABLE SUMMARY -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-light fw-semibold">
+            Project Portfolio Summary
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Project</th>
+                        <th>Total Units</th>
+                        <th>Sold</th>
+                        <th>Available</th>
+                        <th>Revenue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in projects %}
+                    <tr>
+                        <td>{{ p.name }}</td>
+                        <td>{{ p.total_units|intcomma }}</td>
+                        <td class="text-success fw-bold">{{ p.sold_units|intcomma }}</td>
+                        <td class="text-warning">{{ p.available|intcomma }}</td>
+                        <td>${{ p.revenue|intcomma }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-center text-muted py-4">No projects found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <p class="mt-4 small text-muted text-center">
+        Last updated {{ now|date:"M d, Y H:i" }} | PropelVista Real Estate Analytics
+    </p>
+</div>
+
+<!-- CHART.JS SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const projectNames = {{ projects|pluck:"name"|safe|default:"[]" }};
+    const soldUnits = {{ projects|pluck:"sold_units"|safe|default:"[]" }};
+    const availableUnits = {{ projects|pluck:"available"|safe|default:"[]" }};
+    const revenues = {{ projects|pluck:"revenue"|safe|default:"[]" }};
+
+    // Units Bar Chart
+    new Chart(document.getElementById("unitsChart"), {
+        type: "bar",
+        data: {
+            labels: projectNames,
+            datasets: [
+                {
+                    label: "Sold Units",
+                    data: soldUnits,
+                    backgroundColor: "rgba(75, 192, 192, 0.7)",
+                },
+                {
+                    label: "Available Units",
+                    data: availableUnits,
+                    backgroundColor: "rgba(255, 205, 86, 0.7)",
+                },
+            ],
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true }
+            },
+        },
+    });
+
+    // Revenue Line Chart
+    new Chart(document.getElementById("revenueChart"), {
+        type: "line",
+        data: {
+            labels: projectNames,
+            datasets: [{
+                label: "Revenue ($)",
+                data: revenues,
+                borderColor: "rgba(54, 162, 235, 1)",
+                backgroundColor: "rgba(54, 162, 235, 0.2)",
+                fill: true,
+                tension: 0.3
+            }],
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true },
+            },
+        },
+    });
+</script>
+
+<style>
+    .card {
+        border-radius: 1rem;
+    }
+</style>
+{% endblock %}

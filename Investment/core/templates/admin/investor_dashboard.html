@@ -1,0 +1,29 @@
+{% extends "admin/base_site.html" %}
+{% load humanize %}
+{% block content %}
+<h1>Investor Overview</h1>
+<p><strong>Total Invested:</strong> ${{ total_invested|intcomma }}</p>
+<p><strong>Total Distributed:</strong> ${{ total_distributed|intcomma }}</p>
+<p><strong>Average ROI:</strong> {{ total_roi }}%</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Investor</th>
+      <th>Invested ($)</th>
+      <th>Distributed ($)</th>
+      <th>ROI (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for i in summary %}
+      <tr>
+        <td>{{ i.investor }}</td>
+        <td>{{ i.invested|intcomma }}</td>
+        <td>{{ i.distributed|intcomma }}</td>
+        <td>{{ i.roi }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

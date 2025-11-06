@@ -1,0 +1,27 @@
+{% extends "admin/base_site.html" %}
+{% load humanize static %}
+{% block content %}
+<h1>Document Center</h1>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Title</th><th>Project</th><th>Investor</th>
+      <th>Category</th><th>Visibility</th><th>Uploaded</th>
+      <th>File</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for doc in documents %}
+    <tr>
+      <td>{{ doc.title }}</td>
+      <td>{{ doc.project }}</td>
+      <td>{{ doc.investor }}</td>
+      <td>{{ doc.category }}</td>
+      <td>{{ doc.visibility }}</td>
+      <td>{{ doc.uploaded_at|naturaltime }}</td>
+      <td><a href="{{ doc.file.url }}" target="_blank">View</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

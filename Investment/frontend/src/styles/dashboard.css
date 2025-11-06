@@ -1,0 +1,51 @@
+.kpi-dashboard {
+  padding: 20px;
+  display: grid;
+  gap: 20px;
+}
+
+.kpi-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08);
+}
+
+.kpi-card h2 {
+  margin: 0 0 10px;
+  color: #333;
+}
+
+.kpi-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+}
+
+.tile {
+  padding: 12px;
+  border-radius: 6px;
+  background: #f5f6fa;
+  text-align: center;
+}
+
+.tile-title {
+  font-size: 12px;
+  color: #666;
+}
+
+.tile-value {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+.dashboard-msg {
+  padding: 20px;
+  text-align: center;
+  color: #555;
+}
+
+.dashboard-msg.error {
+  color: red;
+}

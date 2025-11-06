@@ -1,0 +1,5 @@
+# Ignore everything in frontend
+/frontend/*
+
+# But keep the src folder and its contents
+!/frontend/src/

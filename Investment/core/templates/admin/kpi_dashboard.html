@@ -1,0 +1,86 @@
+{% extends "admin/base_site.html" %}
+{% load static humanize %}
+
+{% block title %}KPI Dashboard | {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-3 py-3">
+  <h1 class="mb-4">KPI Dashboard</h1>
+
+  <div class="row text-center mb-4">
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3">
+        <h4>Total Projects</h4>
+        <h2>{{ total_projects }}</h2>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3">
+        <h4>Units Sold</h4>
+        <h2>{{ units_sold }}</h2>
+        <p>{{ sold_percentage }}% of total units</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3">
+        <h4>Total Revenue</h4>
+        <h2>${{ total_revenue|intcomma }}</h2>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3">
+        <h4>Total Investors</h4>
+        <h2>{{ total_investors }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-5">
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h5 class="text-center mb-3">Revenue by Project</h5>
+        <canvas id="projectRevenueChart"></canvas>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h5 class="text-center mb-3">Top 5 Investors</h5>
+        <canvas id="investorDistChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const projectRevenueCtx = document.getElementById("projectRevenueChart").getContext("2d");
+const investorDistCtx = document.getElementById("investorDistChart").getContext("2d");
+
+const projectData = {{ project_revenue|safe }};
+const investorData = {{ investor_dist|safe }};
+
+new Chart(projectRevenueCtx, {
+  type: 'bar',
+  data: {
+    labels: projectData.map(x => x.name),
+    datasets: [{
+      label: 'Revenue ($)',
+      data: projectData.map(x => x.revenue),
+      backgroundColor: '#007bff',
+    }]
+  },
+});
+
+new Chart(investorDistCtx, {
+  type: 'pie',
+  data: {
+    labels: investorData.map(x => x.investor__entity_name),
+    datasets: [{
+      label: 'Investment Amount',
+      data: investorData.map(x => x.total),
+      backgroundColor: ['#007bff','#28a745','#ffc107','#dc3545','#6c757d'],
+    }]
+  },
+});
+</script>
+{% endblock %}

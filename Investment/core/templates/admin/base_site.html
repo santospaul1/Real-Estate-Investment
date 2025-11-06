@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block sidebar %}
+  <div class="app-dashboard module">
+    <table>
+      <caption>Dashboard</caption>
+      <tr class="model-dashboard">
+        <th scope="row">
+          <a href="{% url 'admin:admin_dashboard' %}">📈 Overview</a>
+        </th>
+        <td></td>
+      </tr>
+    </table>
+  </div>
+  {{ block.super }}
+{% endblock %}
